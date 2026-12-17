@@ -20,8 +20,12 @@ Pro tip: mash only 1/3 of the sardines into the sauce for body, keep the rest ch
 
 
 def main():
-    # Gate: UTF-8 text of 1-1000 characters; the brief asks for 600-950.
+    # Gate: UTF-8 text of 1-1000 characters; the brief asks for 600-950,
+    # laid out across several lines with ingredients, method and a pro tip.
     assert 600 <= len(ENTRY) <= 950, f"entry length {len(ENTRY)} outside 600-950"
+    assert ENTRY.count("\n") >= 8, "recipe card must span several lines"
+    for marker in ("Need:", "1. ", "5. ", "Pro tip:"):
+        assert marker in ENTRY, f"recipe card is missing {marker!r}"
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
