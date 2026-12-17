@@ -1,0 +1,32 @@
+"""Midnight pantry rescue recipe card entry.
+
+Writes the fixed entry text to ``entry.txt`` inside the output directory
+named by the ``MAKEFUN_OUTPUT_DIR`` environment variable, defaulting to
+``/output`` when that variable is unset.
+"""
+
+import os
+
+ENTRY = """Midnight Sardine-Tomato Pasta, Lemon Crumbs
+12 min, serves 1 hungry cook, no shopping.
+Need: 100g spaghetti; 120g tin sardines in olive oil; 35g breadcrumbs; 1 tbsp tomato paste; 2 sliced garlic cloves; 1/2 tsp chilli flakes; zest + juice of 1/2 lemon (or 2 tsp vinegar); salt, pepper.
+1. Boil pasta in salted water until 1 min shy of packet time. Save 200ml water.
+2. Toast crumbs with lemon zest in 2 tbsp oil from the tin, medium heat, 2-3 min until deep gold; set aside.
+3. Same pan, medium-low: garlic, chilli, 1 tbsp more tin oil, 30 seconds. Fry tomato paste 1 min until brick-red.
+4. Add drained pasta + 120ml pasta water; toss hard 60-90 seconds, splashing in more, until glossy and just tender.
+5. Off heat, fold in sardines in big pieces, lemon juice and pepper. Taste for salt.
+Pro tip: mash only 1/3 of the sardines into the sauce for body, keep the rest chunky, and add crumbs at the table so they stay crisp on silky pasta.
+"""
+
+
+def main():
+    # Gate: UTF-8 text of 1-1000 characters; the brief asks for 600-950.
+    assert 600 <= len(ENTRY) <= 950, f"entry length {len(ENTRY)} outside 600-950"
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
